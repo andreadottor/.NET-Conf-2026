@@ -1,0 +1,28 @@
+using Microsoft.AspNetCore.Components;
+using Dottor.Blazor11.Web.Services;
+
+namespace Dottor.Blazor11.Web.Components.Shared;
+
+public partial class MenuView
+{
+    private static readonly System.Globalization.CultureInfo Italian = System.Globalization.CultureInfo.GetCultureInfo("it-IT");
+    private MenuReport? _report;
+
+    [CascadingParameter]
+    public HttpContext? HttpContext { get; set; }
+
+    [Parameter, EditorRequired]
+    public string Category { get; set; } = default!;
+
+    [Parameter, EditorRequired]
+    public string Portion { get; set; } = default!;
+
+    [Parameter, EditorRequired]
+    public string Heading { get; set; } = default!;
+
+    [Parameter]
+    public TimeSpan? ExpiresAfter { get; set; }
+
+    protected override async Task OnInitializedAsync() =>
+        _report = await Menu.GenerateAsync(Category, Portion, HttpContext?.RequestAborted ?? CancellationToken.None);
+}

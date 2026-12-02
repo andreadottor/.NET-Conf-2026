@@ -1,0 +1,15 @@
+@page "/demo/chat"
+@rendermode InteractiveServer
+@implements IDisposable
+@inject IChatClient ChatClient
+
+<PageTitle>Demo 9 · Chat minimale</PageTitle>
+
+<DemoHeader Number="9" Title="Il pizzaiolo virtuale: IChatClient + ChatPage">
+    Tutto il codice della chat è in questa pagina: un <code>UIAgent</code> creato dall'<code>IChatClient</code> registrato in DI
+    e il componente <code>&lt;ChatPage&gt;</code> che gestisce streaming, cronologia, input e annullamento.
+</DemoHeader>
+
+<div class="minimal-chat border rounded-3 shadow-sm">
+    <ChatPage Agent="_agent" Placeholder="Chiedi al pizzaiolo virtuale (anche di Blazor .NET 11)…" />
+</div>

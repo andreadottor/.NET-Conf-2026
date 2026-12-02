@@ -1,0 +1,116 @@
+@page "/demo/static-ssr-validation"
+@inject OrderService Orders
+@inject NavigationManager Navigation
+
+@* Nessun @rendermode: la pagina è renderizzata in Static SSR, senza circuito e senza WebAssembly. *@
+
+<PageTitle>Demo 3 · Validazione client, TempData e Session in Static SSR</PageTitle>
+
+<DemoHeader Number="3" Title="Validazione client-side, TempData e Session in Static SSR">
+    Il server rende i metadati delle regole DataAnnotations e lo script di Blazor li applica nel browser:
+    errori immediati senza circuito, senza WebAssembly e senza JavaScript scritto a mano.
+    Dopo l'invio, <code>[SupplyParameterFromTempData]</code> e <code>[SupplyParameterFromSession]</code> portano i dati oltre il redirect.
+</DemoHeader>
+
+@if (_flashMessage is not null)
+{
+    <div class="alert alert-success" role="status" data-testid="flash">
+        @_flashMessage
+        @if (_flashOrderId is int id)
+        {
+            <a class="alert-link ms-1" href="demo/quickgrid/@id">Segui l'ordine 🛵</a>
+        }
+    </div>
+}
+
+<div class="row g-4">
+    <div class="col-lg-7">
+        <div class="card">
+            <div class="card-header fw-semibold">🍕 Nuovo ordine</div>
+            <div class="card-body">
+                <EditForm Model="Input" FormName="new-order" OnValidSubmit="PlaceOrder" method="post">
+                    <DataAnnotationsValidator />
+                    <ValidationSummary class="alert alert-danger py-2" />
+
+                    <div class="mb-3">
+                        <label class="form-label" for="pizza"><DisplayName For="() => Input!.Pizza" /></label>
+                        <InputText id="pizza" class="form-control" list="menu" placeholder="Es. Margherita" @bind-Value="Input!.Pizza" />
+                        <datalist id="menu">
+                            @foreach (var pizza in OrderService.Pizzas)
+                            {
+                                <option value="@pizza"></option>
+                            }
+                        </datalist>
+                        <ValidationMessage For="() => Input!.Pizza" />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label" for="address"><DisplayName For="() => Input!.Address" /></label>
+                        <InputTextArea id="address" class="form-control" rows="2" placeholder="Via, numero civico, città (e citofono!)" @bind-Value="Input!.Address" />
+                        <ValidationMessage For="() => Input!.Address" />
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-7 mb-3">
+                            <label class="form-label" for="email"><DisplayName For="() => Input!.Email" /></label>
+                            <InputText id="email" type="email" class="form-control" @bind-Value="Input!.Email" />
+                            <ValidationMessage For="() => Input!.Email" />
+                        </div>
+                        <div class="col-md-5 mb-3">
+                            <label class="form-label" for="hunger"><DisplayName For="() => Input!.Hunger" /></label>
+                            <InputSelect id="hunger" class="form-select" @bind-Value="Input!.Hunger">
+                                <option value="">-- Seleziona --</option>
+                                @foreach (var hunger in Enum.GetValues<HungerLevel>())
+                                {
+                                    <option value="@hunger">@hunger.ToDisplayName()</option>
+                                }
+                            </InputSelect>
+                            <ValidationMessage For="() => Input!.Hunger" />
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Ordina 🍕</button>
+                </EditForm>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-5">
+        <div class="card">
+            <div class="card-header fw-semibold">Diagnostica</div>
+            <div class="card-body">
+                <dl class="row mb-0 diagnostics">
+                    <dt class="col-6">RendererInfo.Name</dt>
+                    <dd class="col-6">@RendererInfo.Name</dd>
+                    <dt class="col-6">IsInteractive</dt>
+                    <dd class="col-6">@RendererInfo.IsInteractive</dd>
+                    <dt class="col-6">Metodo HTTP</dt>
+                    <dd class="col-6">@HttpContext?.Request.Method</dd>
+                    <dt class="col-6">POST ricevuti dal server</dt>
+                    <dd class="col-6" data-testid="post-count">@_postCount</dd>
+                    <dt class="col-6">Ordini totali</dt>
+                    <dd class="col-6">@Orders.GetAll().Count()</dd>
+                </dl>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header fw-semibold">I tuoi ordini in questa sessione <span class="badge text-bg-light border">Session</span></div>
+            <div class="card-body">
+                @if (_sessionOrders.Count == 0)
+                {
+                    <p class="text-body-secondary mb-0" data-testid="session-empty">Ancora nessuna pizza ordinata: com'è possibile?</p>
+                }
+                else
+                {
+                    <ul class="mb-0" data-testid="session-orders">
+                        @foreach (var order in _sessionOrders)
+                        {
+                            <li><a href="demo/quickgrid/@order.Id">#@order.Id</a> 🍕 @order.Pizza</li>
+                        }
+                    </ul>
+                }
+            </div>
+        </div>
+    </div>
+</div>

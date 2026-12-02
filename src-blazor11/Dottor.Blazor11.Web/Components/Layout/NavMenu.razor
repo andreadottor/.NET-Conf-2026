@@ -1,0 +1,57 @@
+<script type="module" src="@Assets["Components/Layout/NavMenu.razor.js"]"></script>
+
+<div class="top-row ps-3 navbar navbar-dark">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="">
+            <span class="brand-logo" aria-hidden="true">🍕</span>
+            <span class="brand-text">
+                <span class="brand-title">Blazor da Asporto</span>
+            <span class="brand-subtitle">.NET 11 · .NET Conference 2026</span>
+            </span>
+        </a>
+    </div>
+</div>
+
+<nav-menu>
+    <input type="checkbox" title="Menu di navigazione" class="navbar-toggler" />
+
+    <div class="nav-scrollable">
+        <nav class="nav flex-column">
+            <div class="nav-item">
+                <NavLink class="nav-link" href="" Match="NavLinkMatch.All">
+                    <span class="nav-badge">⌂</span>
+                    <span class="nav-title">Home</span>
+                </NavLink>
+            </div>
+
+            @foreach (var chapter in DemoCatalog.ByChapter)
+            {
+                var (chapterNumber, chapterName) = SplitChapter(chapter.Key);
+                <div class="nav-chapter">
+                    @if (chapterNumber is not null)
+                    {
+                        <span class="nav-chapter-number">@chapterNumber</span>
+                    }
+                    <span>@chapterName</span>
+                </div>
+                @foreach (var demo in chapter)
+                {
+                    <div class="nav-item">
+                        <NavLink class="nav-link" href="@demo.Url">
+                            <span class="nav-badge">@(demo.Number?.ToString() ?? "+")</span>
+                            <span class="nav-title">@demo.Title</span>
+                        </NavLink>
+                    </div>
+                }
+            }
+
+            <div class="nav-chapter"><span>Strumenti</span></div>
+            <div class="nav-item">
+                <NavLink class="nav-link" href="maintenance">
+                    <span class="nav-badge">⚙</span>
+                    <span class="nav-title">Chiusura del locale</span>
+                </NavLink>
+            </div>
+        </nav>
+    </div>
+</nav-menu>

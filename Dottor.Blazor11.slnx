@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/scripts/">
+    <File Path="scripts/deploy-blazor11-demo.ps1" />
+  </Folder>
+  <Folder Name="/Solution Items/">
+    <File Path=".gitignore" />
+    <File Path="README-Blazor11.md" />
+  </Folder>
+  <Project Path="src-blazor11/Dottor.Blazor11.Web.Client/Dottor.Blazor11.Web.Client.csproj" />
+  <Project Path="src-blazor11/Dottor.Blazor11.Web/Dottor.Blazor11.Web.csproj" />
+  <Project Path="src-blazor11/Dottor.Blazor11.WebWorker/Dottor.Blazor11.WebWorker.csproj" />
+</Solution>
