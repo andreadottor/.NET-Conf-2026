@@ -82,8 +82,20 @@ Invoke-RestMethod "$baseUrl/demo/shutdown" -Method Post -Headers @{ 'X-Demo-Depl
 if (-not $previousProcess.WaitForExit($TimeoutSeconds * 1000)) {
 	throw "Timeout: PID $($previous.processId) ancora attivo. Nessuna terminazione forzata eseguita."
 }
-Write-Host 'Processo precedente terminato. Avvio della nuova istanza...'
+Write-Host 'Processo precedente terminato.'
 
+# SIMULATE DEPLOY
+$deploySimulationSeconds = 10
+$deployActivity = 'Simulazione del deploy'
+for ($elapsedSeconds = 0; $elapsedSeconds -lt $deploySimulationSeconds; $elapsedSeconds++) {
+	Write-Progress -Activity $deployActivity -Status 'Deploy in corso' `
+		-PercentComplete (100 * $elapsedSeconds / $deploySimulationSeconds) `
+		-SecondsRemaining ($deploySimulationSeconds - $elapsedSeconds)
+	Start-Sleep -Seconds 1
+}
+Write-Progress -Activity $deployActivity -Completed
+
+Write-Host 'Avvio della nuova istanza...'
 # Prepara i file di log della nuova istanza (stdout/stderr) in .demo\logs.
 $logDirectory = Join-Path $repository '.demo\logs'
 New-Item -ItemType Directory -Path $logDirectory -Force | Out-Null

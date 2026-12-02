@@ -67,8 +67,8 @@ indica "chiave API mancante" e la chat mostra un errore con le istruzioni. Non s
 1. legge versione e PID da `/health` (sempre su `http://127.0.0.1:<porta http del profilo>`);
 2. chiede uno shutdown controllato (`POST /demo/shutdown` con header `X-Demo-Deployment: local`, solo in Development e da loopback);
 3. l'app mette in pausa i circuit: lo stato persistente viene inviato al browser;
-4. attende la fine del processo e avvia una nuova istanza con `DEMO_VERSION` incrementata,
-   in ascolto su tutti gli URL del profilo (con `https`: `https://localhost:7255` e `http://localhost:5050`);
+4. attende la fine del processo, mostra una barra di avanzamento per 10 secondi e poi avvia una nuova istanza
+   con `DEMO_VERSION` incrementata, in ascolto su tutti gli URL del profilo (con `https`: `https://localhost:7255` e `http://localhost:5050`);
 5. il modal di riconnessione rileva il server e chiama `Blazor.resumeCircuit()`.
 
 Lo script non termina mai i processi in modo forzato: se lo shutdown supera il timeout si ferma con un errore.
