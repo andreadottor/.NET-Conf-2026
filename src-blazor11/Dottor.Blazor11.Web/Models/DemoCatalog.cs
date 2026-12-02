@@ -7,13 +7,13 @@ public static class DemoCatalog
 {
     public static IReadOnlyList<DemoInfo> All { get; } =
     [
-        new(1, "01 · Circuit", "demo/circuit-pause", "Il forno si riavvia, il carrello resta",
+        new(1, "01 · Circuit", "demo/circuit-pause", "Il forno si riavvia",
             "Nuova versione in produzione mentre i clienti ordinano: il circuito va in pausa e carrello e ordine tornano al loro posto. Pausa anche dal browser e con AutoPause.",
             "Pausa/ripresa dei circuiti + [PersistentState] + AutoPause", "Interactive Server"),
         new(2, "02 · Form e Static SSR", "demo/async-validation", "Validazione asincrona",
             "Iscrizione al Pizza Club: email univoca verificata sul server con stato \"in corso\", annullamento ed errori.",
             "AsyncValidationAttribute + EditContext.IsValidationPending", "Interactive Server"),
-        new(3, "02 · Form e Static SSR", "demo/static-ssr-validation", "Validazione client, TempData e Session",
+        new(3, "02 · Form e Static SSR", "demo/static-ssr-validation", "Validazione client",
             "Il form d'ordine senza circuito né WebAssembly: valida nel browser prima del POST e porta la conferma oltre il redirect.",
             "Validazione client-side per Static SSR + [SupplyParameterFromTempData] + [SupplyParameterFromSession]", "Static SSR"),
         new(4, "02 · Form e Static SSR", "demo/cacheview", "CacheView",
@@ -22,13 +22,13 @@ public static class DemoCatalog
         new(5, "03 · WebAssembly", "demo/web-worker", "Web Worker",
             "Centinaia di migliaia di ordini analizzati fuori dal thread della UI: qual è la pizza più amata?",
             "Template blazorwebworker + [JSExport]", "Interactive WebAssembly"),
-        new(6, "03 · WebAssembly", "demo/hosted-service", "IHostedService nel browser",
+        new(6, "03 · WebAssembly", "demo/hosted-service", "IHostedService",
             "Il monitor della cucina: un BackgroundService nel browser che controlla il forno e sopravvive alla navigazione.",
             "Supporto a IHostedService in Blazor WebAssembly", "Interactive WebAssembly"),
-        new(7, "04 · Componenti", "demo/virtualize", "Virtualize evoluto",
+        new(7, "04 · Componenti", "demo/virtualize", "Virtualize",
             "Il diario della pizzeria con 10.000 eventi di altezza variabile e il tracking dei rider ancorato in fondo.",
             "ScrollToItemAsync, AnchorMode, altezze variabili", "Interactive Server"),
-        new(8, "04 · Componenti", "demo/quickgrid", "QuickGrid con stato nell'URL",
+        new(8, "04 · Componenti", "demo/quickgrid", "QuickGrid",
             "Gli ordini con pagina e ordinamento nell'indirizzo: link condivisibili e tasto Indietro funzionante.",
             "Stato nella query string + OnRowClick", "Interactive Server"),
         new(9, "05 · Agentic UI", "demo/chat", "Chat minimale",
@@ -37,9 +37,9 @@ public static class DemoCatalog
         new(10, "05 · Agentic UI", "demo/agentic-ui", "Agentic UI",
             "Un assistente progetta la pizza del mese: anteprima, conferma, approvazione prima di metterla nel menu e tool.",
             "Microsoft.AspNetCore.Components.AI (preview)", "Interactive Server"),
-        new(null, "Extra", "demo/other-features", "Altre novità",
-            "DisplayName, EnvironmentView, BrowserOptions, Antiforgery, navigazione relativa e altro.",
-            "Panoramica rapida", "Static SSR"),
+        //new(null, "Extra", "demo/other-features", "Altre novità",
+        //    "DisplayName, EnvironmentView, BrowserOptions, Antiforgery, navigazione relativa e altro.",
+        //    "Panoramica rapida", "Static SSR"),
     ];
 
     public static IEnumerable<IGrouping<string, DemoInfo>> ByChapter => All.GroupBy(d => d.Chapter);
